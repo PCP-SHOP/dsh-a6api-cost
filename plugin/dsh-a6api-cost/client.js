@@ -187,10 +187,9 @@ window.__ModuleLoader__.load({
       borderRadius: 999, padding: '1px 8px', cursor: 'pointer', maxWidth: '100%',
     }
     // Layout experiment (not released): the seat renders in the composer dock
-    // line below the card, so the row hugs the card's left edge instead of
-    // centering inside the tool row.
+    // line below the card, pushed to the far right edge of that line.
     const rowStyle = {
-      display: 'flex', justifyContent: 'flex-start', alignItems: 'center',
+      display: 'flex', justifyContent: 'flex-end', alignItems: 'center',
       minWidth: 0, width: '100%', boxSizing: 'border-box',
       padding: '0 12px', marginTop: -6,
     }
