@@ -186,7 +186,14 @@ window.__ModuleLoader__.load({
       color: label2, background: 'transparent', border: 'none',
       borderRadius: 999, padding: '1px 8px', cursor: 'pointer', maxWidth: '100%',
     }
-    const rowStyle = { display: 'flex', justifyContent: 'center', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }
+    // Layout experiment (not released): the seat breaks out of the composer's
+    // inline row and takes a full line of its own — flex-basis 100% pushes it
+    // to a wrapped second line under the "workspace record" element; the pill
+    // itself is centered and narrower.
+    const rowStyle = {
+      display: 'flex', justifyContent: 'center', minWidth: 0, boxSizing: 'border-box',
+      flexBasis: '100%', order: 99, width: '100%', marginTop: 2,
+    }
     const lineStyleStatic = { display: 'flex', alignItems: 'baseline', gap: 6, width: '100%' }
     const labelStyleStatic = { color: label3, flexShrink: 0, font: '13px/20px var(--dsw-font-family)' }
     const valueStyleStatic = { fontWeight: 500, fontVariantNumeric: 'tabular-nums', font: '13px/20px var(--dsw-font-family)', color: label2 }
