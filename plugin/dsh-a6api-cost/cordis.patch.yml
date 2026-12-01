@@ -1,0 +1,39 @@
+# dsh-a6api-cost — local bundle: actual a6api spend instead of a price-table estimate.
+#
+# Replaces dsh-bill's accounting on this deployment. a6api is a new-api style
+# marketplace that smart-routes every request across supplier channels whose
+# tariffs differ ~10x, so no static per-model price table can reproduce what
+# the account is actually charged. The truth lives in a6api's own billing log
+# (/api/log/self, `quota` in 1/500000 USD units); this plugin captures calls
+# itself through the `llm/stream` waterfall and joins them to that log by the
+# token triple.
+#
+# The row adds itself and changes no other row. Disable the dsh-bill row in
+# the same profile to stop the double accounting.
+- insert:
+    - id: a6api-cost
+      name: 'dsh-a6api-cost'
+      config:
+        # a6api origin (dashboard API, not the OpenAI-compatible base).
+        baseUrl: 'https://api.a6api.vip'
+        # Credential refs resolved through the credentials service (they are
+        # written by the dsh-a6api plugin's settings panel; env fallback works).
+        accessTokenRef: A6API_ACCESS_TOKEN
+        userIdRef: A6API_USER_ID
+        # Provider id to reconcile. Empty string = every provider: the plugin
+        # counts a6api money from the a6api billing log, and DSH may stamp a
+        # different provider id on calls after a mid-chat model switch (the
+        # money still lands in the same a6api account), so a hard filter
+        # silently drops those calls from every figure.
+        provider: ''
+        # Display currency for the report; the FX table comes from
+        # open.er-api.com (cached 1 h).
+        currency: RUB
+        # Join tuning, one-sided window record-start → log-settle.
+        matchWindowSec: 600
+        settleDelaySec: 90
+        # Log paging (start/end filters do not work on this deployment).
+        maxPages: 40
+        pageSize: 100
+        # In-memory ring of captured calls.
+        maxRecords: 20000
