@@ -186,10 +186,12 @@ window.__ModuleLoader__.load({
       color: label2, background: 'transparent', border: 'none',
       borderRadius: 999, padding: '1px 8px', cursor: 'pointer', maxWidth: '100%',
     }
-    // Layout experiment (not released): the seat renders in the composer dock
-    // line, pushed to the right edge but leaving room for the ContextMeter
-    // (the ring + percent that follows us in the same flex line) — the dock
-    // is a centered flex row, so width:100% here would squeeze the meter out.
+    // ── seat 1: this session's cost, in the composer dock ───────────────────
+    // The seat lives in `conversation.composer.dock` — DSH's own statistics
+    // line below the composer card, shared with ContextMeter (the context
+    // ring + percent that follows us in the same centered flex row). The
+    // block hugs the right edge via margin-left:auto and takes exactly its
+    // own width: a width:100% here would squeeze the meter out of the line.
     const rowStyle = {
       display: 'flex', justifyContent: 'flex-end', alignItems: 'center',
       minWidth: 0, boxSizing: 'border-box', marginLeft: 'auto',
