@@ -186,13 +186,13 @@ window.__ModuleLoader__.load({
       color: label2, background: 'transparent', border: 'none',
       borderRadius: 999, padding: '1px 8px', cursor: 'pointer', maxWidth: '100%',
     }
-    // Layout experiment (not released): the seat breaks out of the composer's
-    // inline row and takes a full line of its own — flex-basis 100% pushes it
-    // to a wrapped second line under the "workspace record" element; the pill
-    // itself is centered and narrower.
+    // Layout experiment (not released): the seat renders in the composer dock
+    // line below the card, so the row hugs the card's left edge instead of
+    // centering inside the tool row.
     const rowStyle = {
-      display: 'flex', justifyContent: 'center', minWidth: 0, boxSizing: 'border-box',
-      flexBasis: '100%', order: 99, width: '100%', marginTop: 2,
+      display: 'flex', justifyContent: 'flex-start', alignItems: 'center',
+      minWidth: 0, width: '100%', boxSizing: 'border-box',
+      padding: '0 12px', marginTop: -6,
     }
     const lineStyleStatic = { display: 'flex', alignItems: 'baseline', gap: 6, width: '100%' }
     const labelStyleStatic = { color: label3, flexShrink: 0, font: '13px/20px var(--dsw-font-family)' }
@@ -500,8 +500,14 @@ window.__ModuleLoader__.load({
           return options
         }
 
-        slots.inject('conversation.input.left', function () {
-          return slots.register(localized({ name: 'conversation.input.left', id: 'a6cost', order: 90 }), function (props) { return SessionCost({ ...props, t, locale }) })
+        // Layout experiment (not released): the cost pill moved from the
+        // composer tool row (`conversation.input.left`, whose .tools flex
+        // container cannot wrap — a full-basis child there overlapped the
+        // workspace record) to `conversation.composer.dock`, DSH's own
+        // "ambient entries below the composer card" line. It renders as a
+        // second line under the tool row, no overlap possible.
+        slots.inject('conversation.composer.dock', function () {
+          return slots.register(localized({ name: 'conversation.composer.dock', id: 'a6cost', order: 90 }), function (props) { return SessionCost({ ...props, t, locale }) })
         })
         slots.inject('sidebar.footer.action', function () {
           return slots.register(localized({ name: 'sidebar.footer.action', id: 'a6cost', order: 9 }), function (props) { return SidebarSpend({ ...props, t, locale }) })
