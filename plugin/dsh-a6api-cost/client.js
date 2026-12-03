@@ -1,12 +1,13 @@
 // Browser half of dsh-a6api-cost.
 //
 // Three seats, all read-only except the settings reset:
-//   1. `conversation.input.left` — this session's actual a6api cost in the
-//      composer tool row, beside the workspace and model pickers.
-//   2. `sidebar.footer.action` — today's AND all-time actual spend, always
-//      visible above the settings trigger.
-//   3. `settings.section` — a "Reset statistics" button behind a two-step
-//      confirmation, so a stray click cannot wipe the records.
+//   1. `conversation.composer.dock` — this session's actual a6api cost in the
+//      statistics line under the chat card, hugging the right edge.
+//   2. `sidebar.footer.action` — today's, this month's AND all-time actual
+//      spend, always visible above the settings trigger.
+//   3. `plugins.bundle.config` (keyed by package name) — the full panel:
+//      credentials, breakdowns, reset — on the bundle's own page in the
+//      plugin manager, where official bundles keep theirs.
 //
 // Language: the host locale service resolves the active language; we ship
 // exactly two dictionaries (ru, en). The service's fallback chain always ends
@@ -515,15 +516,16 @@ window.__ModuleLoader__.load({
         slots.inject('sidebar.footer.action', function () {
           return slots.register(localized({ name: 'sidebar.footer.action', id: 'a6cost', order: 9 }), function (props) { return SidebarSpend({ ...props, t, locale }) })
         })
-        // The Plugins section of the settings dialog: the seat carries the
-        // feature-owned tabs of that section. The inventory card page (README,
-        // components, version) is read-only and has no seat of its own — the
-        // label is what makes this tab findable next to the shipped "All
-        // plugins" tab.
-        slots.inject('settings.plugins.tab', function () {
+        // The bundle's own configuration page in the plugin manager: the keyed
+        // `plugins.bundle.config` slot renders this panel on the dsh-a6api-cost
+        // bundle's page (between its description and its rows) — the same place
+        // official bundles keep theirs, instead of a separate tab in the
+        // Settings → Plugins section. The key must equal the package name; the
+        // page renders only `view: 'page'`, which we ignore — the panel is
+        // page-shaped already.
+        slots.inject('plugins.bundle.config', function () {
           return slots.register(localized({
-            name: 'settings.plugins.tab', id: 'a6cost', order: 20,
-            label: function () { return t('section.title') },
+            name: 'plugins.bundle.config', key: 'dsh-a6api-cost', order: 10,
           }), function (props) { return PluginPanel({ ...props, t, locale }) })
         })
       },
