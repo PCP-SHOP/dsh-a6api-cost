@@ -37,7 +37,8 @@ Then restart DSH.
 
 ## 3. Enter credentials (otherwise the figures stay dashed)
 
-Open **DSH Settings → Plugins → a6api Cost**. Two fields:
+Open **Plugins → Installed → dsh-a6api-cost** (the bundle's page in the plugin
+manager). Two fields:
 
 - **Access token** — the personal-area (console) access token from a6api.
   Not the model API key: the dashboard rejects API keys.

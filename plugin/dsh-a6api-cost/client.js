@@ -26,11 +26,23 @@ window.__ModuleLoader__.load({
       'dock.calls': '{n} matched call{n2}',
       'dock.subTitle': 'Spent by subagents spawned from this chat ({n} matched calls) — shown in parentheses; not included in the figure on the left',
       'sidebar.today': 'Today',
-      'sidebar.month': 'This month',
-      'sidebar.all': 'All time',
+      'sidebar.month': 'In {month}:',
+      'sidebar.all': 'Total:',
+      'month.1': 'January',
+      'month.2': 'February',
+      'month.3': 'March',
+      'month.4': 'April',
+      'month.5': 'May',
+      'month.6': 'June',
+      'month.7': 'July',
+      'month.8': 'August',
+      'month.9': 'September',
+      'month.10': 'October',
+      'month.11': 'November',
+      'month.12': 'December',
       'sidebar.title': 'Actually charged by a6api',
       'cred.title': 'a6api credentials',
-      'intro': 'Shows what a6api actually charged you: under the chat — this conversation, in the left panel — today, this month and all time. Setup: enter the token and User ID below, click Apply, restart DSH.',
+      'intro': 'Shows what a6api actually charged you: under the chat — this conversation, in the left panel — today, the current month and total. Setup: enter the token and User ID below, click Apply, restart DSH.',
       'cred.desc': 'Enter the access token and the numeric account id from the a6api console, then click Apply. Both are required; values are stored in the host credential store and never shown again.',
       'cred.token': 'System access token',
       'cred.tokenDesc': 'Save the system access token from the A6API console under Personal Settings → Security settings → System Access Token. The token is stored as a credential, never in plugin configuration.',
@@ -67,11 +79,23 @@ window.__ModuleLoader__.load({
       'dock.calls': '{n} сверенных вызов{plural}',
       'dock.subTitle': 'Потратили субагенты, порождённые этим чатом ({n} сверенных вызовов) — показано в скобках; в цифре слева не учтено',
       'sidebar.today': 'Сегодня:',
-      'sidebar.month': 'Месяц:',
-      'sidebar.all': 'Всё время:',
+      'sidebar.month': 'За {month}:',
+      'sidebar.all': 'Всего:',
+      'month.1': 'январь',
+      'month.2': 'февраль',
+      'month.3': 'март',
+      'month.4': 'апрель',
+      'month.5': 'май',
+      'month.6': 'июнь',
+      'month.7': 'июль',
+      'month.8': 'август',
+      'month.9': 'сентябрь',
+      'month.10': 'октябрь',
+      'month.11': 'ноябрь',
+      'month.12': 'декабрь',
       'sidebar.title': 'Списано a6api по факту',
       'cred.title': 'Учётные данные a6api',
-      'intro': 'Показывает, сколько a6api списал фактически: под чатом — за текущий диалог, в левой панели — за сегодня, за месяц и за всё время. Настройка: введите ниже токен и User ID, нажмите «Применить», перезапустите DSH.',
+      'intro': 'Показывает, сколько a6api списал фактически: под чатом — за текущий диалог, в левой панели — за сегодня, за текущий месяц и всего. Настройка: введите ниже токен и User ID, нажмите «Применить», перезапустите DSH.',
       'cred.desc': 'Введите токен доступа и числовой id аккаунта из консоли a6api и нажмите «Применить». Нужны оба значения; они сохраняются в хранилище учётных данных и больше не показываются.',
       'cred.token': 'Системный токен доступа',
       'cred.tokenDesc': 'Сохраните системный токен доступа из консоли A6API: Личные настройки → Настройки безопасности → Системный токен доступа. Токен хранится как учётные данные, никогда в конфигурации плагина.',
@@ -240,14 +264,18 @@ window.__ModuleLoader__.load({
         sub)
     }
 
-    // ── seat 2: today + all time, in the sidebar footer ─────────────────────
-    // Two stacked rows: the rail is narrow and one line does not fit.
+    // ── seat 2: today + this month + total, in the sidebar footer ───────────
+    // Three stacked rows: the rail is narrow and one line does not fit.
     function SidebarSpend(props) {
       const t = props.t
       useLocaleRevision(props.locale)
       const data = usePoll(function () { return { action: 'periods' } }, [], 15000)
       if (!data) return null
       const cur = data.currency
+      // Current calendar month name in the active language: the label reads
+      // "За декабрь:" / "In December:" instead of a generic "Месяц".
+      const monthName = t('month.' + (new Date().getMonth() + 1))
+      const monthLabel = t('sidebar.month', { month: monthName })
       // No configured credentials → dashes, never a stale figure.
       if (data.authOk === false) {
         return h('div', {
@@ -259,6 +287,7 @@ window.__ModuleLoader__.load({
           },
         },
           h('div', { key: 'd', style: lineStyleStatic }, h('span', { style: labelStyleStatic }, t('sidebar.today')), h('span', { style: valueStyleStatic }, '—')),
+          h('div', { key: 'm', style: lineStyleStatic }, h('span', { style: labelStyleStatic }, monthLabel), h('span', { style: valueStyleStatic }, '—')),
           h('div', { key: 'a', style: lineStyleStatic }, h('span', { style: labelStyleStatic }, t('sidebar.all')), h('span', { style: valueStyleStatic }, '—')))
       }
       const day = (data.calls && data.calls.day === 0) ? '—' : (fmt(data.amounts && data.amounts.day, cur) || (data.periods && data.periods.day > 0 ? '$' + data.periods.day.toFixed(4) : null))
@@ -279,7 +308,7 @@ window.__ModuleLoader__.load({
         h('span', { key: 'l', style: labelStyle }, t('sidebar.today')),
         h('span', { key: 'v', style: valueStyle }, day)))
       if (month) rows.push(h('div', { key: 'm', style: lineStyle },
-        h('span', { key: 'l', style: labelStyle }, t('sidebar.month')),
+        h('span', { key: 'l', style: labelStyle }, monthLabel),
         h('span', { key: 'v', style: valueStyle }, month)))
       if (all) rows.push(h('div', { key: 'a', style: lineStyle },
         h('span', { key: 'l', style: labelStyle }, t('sidebar.all')),
@@ -295,10 +324,11 @@ window.__ModuleLoader__.load({
       }, rows)
     }
 
-    // ── seat 3: the plugin's page in Settings → Plugins ─────────────────────
-    // The `settings.plugins.tab` seat renders inside the plugin's own detail
-    // page (where its description and the enable toggle live) — exactly where
-    // a reader of this plugin looks for its controls. Owns three things:
+    // ── seat 3: the plugin's page in the plugin manager ─────────────────────
+    // The keyed `plugins.bundle.config` seat renders on the dsh-a6api-cost
+    // bundle's page in the plugin manager (between its description and its
+    // rows) — exactly where a reader of this plugin looks for its controls.
+    // Owns three things:
     // credential inputs (masked, one-way browser → host), the reset button
     // behind a two-step confirmation, and the reconcile status line.
     function PluginPanel(props) {
