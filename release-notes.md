@@ -1,95 +1,94 @@
-# dsh-a6api-cost — список изменений
+# dsh-a6api-cost — changelog
 
 ## 1.2.5
 
-- Левая панель: вместо общей подписи «Месяц» показывается название текущего
-  месяца — «За декабрь:» (в английском интерфейсе «In December:»); «Всё
-  время» заменено на «Всего:» («Total:»). Сумма за месяц по-прежнему
-  считается с 1-го числа текущего месяца, 00:00 по локальному времени хоста,
-  включая вызовы, начатые ровно в этот момент.
-- Панель настроек плагина (токен, User ID, статистика, сброс) переехала из
-  отдельной вкладки раздела «Настройки → Плагины» на страницу самого бандла
-  `dsh-a6api-cost` в менеджере плагинов (слот `plugins.bundle.config`) — туда
-  же, где живут настройки официальных бандлов.
+- Left sidebar: instead of the generic "Month" label, the current month's name
+  is shown — "За декабрь:" in Russian, "In December:" in English; "All time"
+  was replaced with "Total" ("Всего:" in Russian). The monthly total is still
+  calculated from the 1st of the current month, 00:00 host local time,
+  including calls started exactly at that moment.
+- The plugin settings panel (token, User ID, statistics, reset) moved from a
+  separate tab in Settings → Plugins to the `dsh-a6api-cost` bundle page in the
+  plugin manager (the `plugins.bundle.config` slot) — the same place where
+  official bundles keep their settings.
 
 ## 1.2.4
 
-- Пилюля стоимости чата переехала из ряда инструментов композера в строку
-  статистики под карточкой чата (`conversation.composer.dock`), прижата к
-  правому краю: сумма чата и субагентская доля в скобках стоят рядом с
-  индикатором контекста, не перекрывая его. Прежнее место — внутри ряда
-  «+ / Запись в рабочей области» — вмещало пилюлю только поверх соседних
-  элементов (у ряда нет переноса строк).
+- The chat cost pill moved from the composer tool row to the statistics line
+  below the chat card (`conversation.composer.dock`), pinned to the right edge:
+  the chat total and the subagent share in parentheses sit next to the context
+  indicator without overlapping it. The previous location — inside the
+  "+ / workspace recording" row — could only fit the pill over neighbouring
+  elements (the row has no line wrapping).
 
 ## 1.2.3
 
-- Боковая панель: между «Сегодня» и «Всё время» добавлена строка «Месяц» —
-  сумма с 1-го числа текущего месяца (поле `month` в `periods` считалось
-  и раньше, но не показывалось).
-- После суммы «Всё время» в скобках указывается дата начала статистики
-  (ДД-ММ-ГГГГ) — время самой ранней записанной вызова на этой машине
-  (новое поле `since` в ответе `periods`).
+- Sidebar: a "Month" row was added between "Today" and "All time" — the total
+  from the 1st of the current month (the `month` field in `periods` was
+  already calculated but not shown).
+- After the all-time total, the date when statistics began is shown in
+  parentheses (DD-MM-YYYY) — the time of the earliest recorded call on this
+  machine (new `since` field in the `periods` response).
 
 ## 1.2.2
 
-- Исправление: после смены модели в середине чата стоимость новых вызовов
-  переставала учитываться в пилюле чата. Причина: DSH помечает вызовы новой
-  модели другим провайдером (например `gpt` вместо `a6api`), а плагин
-  фильтровал записи по провайдеру `a6api` до свёртки — записи отсеивались
-  целиком, хотя деньги за них исправно шли в тот же аккаунт a6api и
-  присутствовали в биллинг-логе. Фильтр по провайдеру теперь по умолчанию
-  отключён (пустая строка = все провайдеры), в конфиге профиля то же;
-  явное значение по-прежнему сужает выборку, если понадобится.
+- Fix: after switching models mid-chat, new calls stopped being counted in the
+  chat cost pill. Cause: DSH marks calls to the new model with a different
+  provider (e.g. `gpt` instead of `a6api`), while the plugin filtered records
+  by the `a6api` provider before folding — records were dropped entirely even
+  though the charges still went to the same a6api account and appeared in the
+  billing log. The provider filter is now disabled by default (empty string =
+  all providers), including in the profile config; an explicit value still
+  narrows the selection if needed.
 
 ## 1.2.1
 
-- В панели настроек плагина (Настройки DSH → Плагины → a6api Cost) теперь
-  показывается версия установленного плагина: отдельной строкой над
-  учётными данными, значение приходит из host-части (`auth-status`
-  возвращает поле `version` из `package.json`).
-- Исправлена комплектация релизного архива: в `dsh-a6api-cost-1.2.0.zip`
-  не попал `client.js` (браузерная половина плагина, объявленная в
-  `package.json` секцией `dsh.client` и экспортом `./client`), поэтому
-  установка из этого архива не проходила. Архив 1.2.0 пересобран с полным
-  составом файлов; архив 1.2.1 собран сразу с ним.
+- The plugin settings panel (DSH Settings → Plugins → a6api Cost) now shows the
+  installed plugin version: on a separate line above the credentials. The
+  value comes from the host side (`auth-status` returns the `version` field
+  from `package.json`).
+- Fixed the release archive contents: `dsh-a6api-cost-1.2.0.zip` was missing
+  `client.js` (the browser half of the plugin declared in `package.json` via
+  the `dsh.client` section and the `./client` export), so installing from that
+  archive failed. The 1.2.0 archive was rebuilt with the complete file set; the
+  1.2.1 archive was built with it from the start.
 
 ## 1.2.0
 
-- Расход субагентов теперь относится к чату, который их породил. Пилюля
-  стоимости под чатом показывает сумму самого чата плюс, в скобках и меньшим
-  шрифтом, сумму, потраченную его субагентами (в тултипе — число их
-  сверенных вызовов). Атрибуция делается на живую через карту «субагент →
-  родитель», построенную из заголовков события `session/created`
-  (`origin: 'subagent'`, `parentSession`), и сохраняется как
-  `parentSessionId` в каждой записи, поэтому переживает перезапуск. Блок
-  «Сегодня / Всё время» уже включал субагентов и не изменился.
-- Панель настроек: кнопки «Сохранить» / «Очистить» для каждой секции
-  (строка 1.1.0, повторена здесь для полноты описания переделки панели).
-- Примечание: вызовы субагентов, созданных до загрузки этой версии, не имеют
-  родительской атрибуции — они считаются в общих итогах, но не в цифре
-  какого-либо чата.
+- Subagent spend is now attributed to the chat that spawned it. The cost pill
+  under the chat shows the chat's own total plus, in parentheses and smaller
+  font, the amount spent by its subagents (the tooltip shows the number of
+  their reconciled calls). Attribution is live via the "subagent → parent" map
+  built from `session/created` event headers (`origin: 'subagent'`,
+  `parentSession`) and is persisted as `parentSessionId` in each record, so it
+  survives a restart. The "Today / All time" block already included subagents
+  and is unchanged.
+- Settings panel: "Save" / "Clear" buttons for each section (a 1.1.0 line,
+  repeated here for completeness of the panel rework description).
+- Note: calls made by subagents created before this version was loaded have no
+  parent attribution — they count in the overall totals but not in any chat's
+  figure.
 
 ## 1.1.0
 
-- Панель настроек переделана в эталонный карточный макет: каждое учётное
-  значение в своей карточке с бейджем «задано/не задано», замаскированным
-  превью сохранённого значения (первые 5 + последние 4 символа токена),
-  кнопками «Сохранить» и «Очистить» для каждой секции («Очистить» удаляет
-  значение из хранилища учётных данных), строкой результата рядом с кнопками
-  и секцией сброса статистики в том же карточном стиле.
-- Полная локализация RU/EN каждой новой строки; прочие языки читают EN через
-  fallback сервиса локали.
-- Хост: `auth-status` теперь возвращает замаскированные превью; новое
-  действие `credential-clear`; `credentials-set` сразу после сохранения
-  проверяет пару реальной сверкой.
+- The settings panel was redesigned into a reference card layout: each
+  credential in its own card with a "configured/not set" badge, a masked
+  preview of the stored value (first 5 + last 4 characters of the token),
+  "Save" and "Clear" buttons for each section ("Clear" removes the value from
+  the credential store), a result line next to the buttons, and a
+  reset-statistics section in the same card style.
+- Full RU/EN localization of every new string; other languages read EN through
+  the locale service fallback.
+- Host: `auth-status` now returns masked previews; new `credential-clear`
+  action; `credentials-set` immediately validates the pair with a real
+  reconciliation after saving.
 
 ## 1.0.0
 
-- Первый релиз: захват каждого вызова модели через водопад `llm/stream`,
-  стыковка с биллинг-логом a6api по токенной идентичности, фактические
-  списания (quota / 500 000 = USD) вместо оценки по прайс-таблице, ежедневное
-  обновление курса (open.er-api.com, кэш на 1 час), блок «Сегодня / Всё
-  время» в подвале боковой панели, стоимость текущего чата в ряду
-  инструментов композера, разбивки по каналам и дням на странице настроек,
-  сброс статистики за двухшаговым подтверждением, инструмент агента
-  `a6_spend`.
+- First release: captures every model call through the `llm/stream` waterfall,
+  joins it to the a6api billing log by token identity, reports actual charges
+  (quota / 500,000 = USD) instead of a price-table estimate, refreshes the
+  exchange rate daily (open.er-api.com, 1-hour cache), shows a "Today / All
+  time" block in the sidebar footer and the current chat's cost in the composer
+  tool row, includes per-channel and per-day breakdowns on the settings page, a
+  two-step confirmed statistics reset, and the `a6_spend` agent tool.

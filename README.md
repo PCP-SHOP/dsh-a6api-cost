@@ -13,7 +13,7 @@ DeepSeekRuntime (DSH) plugin that reports **actual a6api spend**: per chat, toda
 
 - [`plugin/dsh-a6api-cost/`](plugin/dsh-a6api-cost/) — installable DSH bundle (see its [README](plugin/dsh-a6api-cost/README.md), in Russian).
 - [`INSTALL.md`](INSTALL.md) — fresh install instructions.
-- [`release-notes.md`](release-notes.md) — changelog (Russian).
+- [`release-notes.md`](release-notes.md) — changelog.
 
 ## Install
 
