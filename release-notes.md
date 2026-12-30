@@ -3,10 +3,9 @@
 ## 1.2.5
 
 - Left sidebar: instead of the generic "Month" label, the current month's name
-  is shown — "За декабрь:" in Russian, "In December:" in English; "All time"
-  was replaced with "Total" ("Всего:" in Russian). The monthly total is still
-  calculated from the 1st of the current month, 00:00 host local time,
-  including calls started exactly at that moment.
+  is shown (e.g. "In December:"); "All time" was replaced with "Total". The
+  monthly total is still calculated from the 1st of the current month, 00:00
+  host local time, including calls started exactly at that moment.
 - The plugin settings panel (token, User ID, statistics, reset) moved from a
   separate tab in Settings → Plugins to the `dsh-a6api-cost` bundle page in the
   plugin manager (the `plugins.bundle.config` slot) — the same place where

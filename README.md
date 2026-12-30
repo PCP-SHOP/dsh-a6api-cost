@@ -5,7 +5,7 @@ DeepSeekRuntime (DSH) plugin that reports **actual a6api spend**: per chat, toda
 ## What you get
 
 - **Under the chat** — the current conversation's spend, with the subagent share in parentheses.
-- **Left sidebar** — today, the current month by name (e.g. «За декабрь»), and total since statistics began.
+- **Left sidebar** — today, the current month by name (e.g. "In December"), and total since statistics began.
 - **Plugin settings page** — a6api access token and User ID, breakdowns, and reset. Open **Plugins → Installed → dsh-a6api-cost**.
 - **Agent tool `a6_spend`** — spend by day, model and channel.
 
